@@ -17,6 +17,10 @@ public class Items {
     private int AmountNVMeSSD1tb = 100;
     private int AmountOledMonitor = 100;
 
+    public Items() {
+
+    }
+
     public Items(double DDR5RAM4gbStickPrice, double RTX5090, double playStation5, double GTA6, double NVMeSSD256GB,
                  double NVMeSSD512GB, double NVMeSSD1tb, double OledMonitor) {
         this.DDR5RAM4gbStickPrice = DDR5RAM4gbStickPrice;
@@ -30,17 +34,16 @@ public class Items {
     }
 
     public void stocks() {
-        System.out.println("DDR5 ram 4gb sticks: $" +  DDR5RAM4gbStickPrice);
-        System.out.println("RTX5090: $" + RTX5090);
-        System.out.println("playstation5: $" + playStation5);
-        System.out.println("GTA6: $" + GTA6);
-        System.out.println("NVMeSSD256GB: $" + NVMeSSD256GB);
-        System.out.println("NVMeSSD512GB: $" + NVMeSSD512GB);
-        System.out.println("NVMeSSD1tb: $" + NVMeSSD1tb);
-        System.out.println("OledMonitor: $" + OledMonitor);
+        System.out.println("Here are the items available:");
+        System.out.println("1).DDR5 ram 4gb sticks: $" +  DDR5RAM4gbStickPrice);
+        System.out.println("2).RTX5090: $" + RTX5090);
+        System.out.println("3).playstation5: $" + playStation5);
+        System.out.println("4).GTA6: $" + GTA6);
+        System.out.println("5).NVMeSSD256GB: $" + NVMeSSD256GB);
+        System.out.println("6).NVMeSSD512GB: $" + NVMeSSD512GB);
+        System.out.println("7).NVMeSSD1tb: $" + NVMeSSD1tb);
+        System.out.println("8).OledMonitor: $" + OledMonitor);
     }
-
-
 
     public double getDDR5RAM4gbStickPrice() {
         return DDR5RAM4gbStickPrice;
