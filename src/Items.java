@@ -7,6 +7,9 @@ public class Items {
     private double NVMeSSD512GB = 128_999.99;
     private double NVMeSSD1tb = 256_999.99;
     private double OledMonitor = 178_569.99;
+    private double money;
+
+
 
     private int AmountDDR5RAM4gbStickPrice = 100;
     private int AmountRTX5090 = 100;
@@ -33,6 +36,52 @@ public class Items {
         this.OledMonitor = OledMonitor;
     }
 
+    public String getItem(int item) {
+        return switch (item) {
+            case 1 -> "DDR5RAM4gbStickPrice";
+            case 2 -> "RTX5090";
+            case 3 -> "playStation5";
+            case 4 -> "GTA6";
+            case 5 -> "NVMeSSD256GB";
+            case 6 -> "NVMeSSD512GB";
+            case 7 -> "NVMeSSD1tb";
+            case 8 -> "OledMonitor";
+            default -> "Item not found";
+        };
+    }
+
+    public double getPrice(int item) {
+        return switch (item) {
+            case 1 -> DDR5RAM4gbStickPrice;
+            case 2 -> RTX5090;
+            case 3 -> playStation5;
+            case 4 -> GTA6;
+            case 5 -> NVMeSSD256GB;
+            case 6 -> NVMeSSD512GB;
+            case 7 -> NVMeSSD1tb;
+            case 8 -> OledMonitor;
+            default -> -1;
+        };
+    }
+
+    public boolean checkItem(int item) {
+        return ((item > 0) && (item <= 8));
+    }
+
+    public int getAmount(int item) {
+        return switch (item) {
+            case 1 -> AmountDDR5RAM4gbStickPrice;
+            case 2 -> AmountRTX5090;
+            case 3 -> AmountPlayStation5;
+            case 4 -> AmountGTA6;
+            case 5 -> AmountNVMeSSD256GB;
+            case 6 -> AmountNVMeSSD512GB;
+            case 7 -> AmountNVMeSSD1tb;
+            case 8 -> AmountOledMonitor;
+            default -> -1;
+        };
+    }
+
     public void stocks() {
         System.out.println("Here are the items available:");
         System.out.println("1).DDR5 ram 4gb sticks: $" +  DDR5RAM4gbStickPrice);
@@ -43,6 +92,14 @@ public class Items {
         System.out.println("6).NVMeSSD512GB: $" + NVMeSSD512GB);
         System.out.println("7).NVMeSSD1tb: $" + NVMeSSD1tb);
         System.out.println("8).OledMonitor: $" + OledMonitor);
+    }
+
+    public double getMoney() {
+        return money;
+    }
+
+    public void setMoney(double money) {
+        this.money = money;
     }
 
     public double getDDR5RAM4gbStickPrice() {
