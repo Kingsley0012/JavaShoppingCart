@@ -85,7 +85,7 @@ public class Main {
                             System.out.println("Insufficient balance!!!");
                             continue;
                         }
-                        payment(user, sumTotal, itemArray, sumTotal);
+                        receipt(user, itemArray, sumTotal);
                         GameOver = false;
                         break;
 
@@ -119,13 +119,13 @@ public class Main {
             System.out.println("Payment sufficient");
 //            user.setMoney(user.getMoney() + pay);
             user.setMoney(user.getMoney().add(pay));
-            receipt(user, itemArray, sumTotal);
+
             return true;
         }
         BigDecimal change = pay.subtract(amount);
         System.out.printf("Here is your change: $%.3f",change);
         user.setMoney(user.getMoney().add(pay));
-        receipt(user, itemArray, sumTotal);
+
         return true;
     }
 
