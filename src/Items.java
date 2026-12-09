@@ -1,3 +1,5 @@
+import java.math.BigDecimal;
+
 public class Items {
     private double DDR5RAM4gbStickPrice = 210_099.99;
     private double RTX5090 = 2_560_049.99;
@@ -7,7 +9,7 @@ public class Items {
     private double NVMeSSD512GB = 128_999.99;
     private double NVMeSSD1tb = 256_999.99;
     private double OledMonitor = 178_569.99;
-    private double money;
+    private BigDecimal money = new BigDecimal("0");
 
 
 
@@ -47,6 +49,20 @@ public class Items {
             case 7 -> "NVMeSSD1tb";
             case 8 -> "OledMonitor";
             default -> "Item not found";
+        };
+    }
+
+    public int getItemNumber(String item) {
+        return switch (item) {
+            case "DDR5RAM4gbStickPrice" -> 1;
+            case "RTX5090" -> 2;
+            case "playStation5" -> 3;
+            case "GTA6" -> 4;
+            case "NVMeSSD256GB" -> 5;
+            case "NVMeSSD512GB" -> 6;
+            case "NVMeSSD1tb" -> 7;
+            case "OledMonitor" -> 8;
+            default -> 0;
         };
     }
 
@@ -94,12 +110,12 @@ public class Items {
         System.out.println("8).OledMonitor: $" + OledMonitor);
     }
 
-    public double getMoney() {
+    public BigDecimal getMoney() {
         return money;
     }
 
-    public void setMoney(double money) {
-        this.money = money;
+    public void setMoney(BigDecimal money) {
+        this.money = this.money.add(money) ;
     }
 
     public double getDDR5RAM4gbStickPrice() {
