@@ -8,16 +8,14 @@ public class Main {
     static Scanner input = new Scanner(System.in);
 
     public static void main(String[] args) {
-        String[] items = new String[8];
         BigDecimal sumTotal = new BigDecimal("0");
         BigDecimal[] itemArray = {new BigDecimal("0.0"), new BigDecimal("0.0"), new BigDecimal("0.0"),
                 new BigDecimal("0.0"),new BigDecimal("0.0"),new BigDecimal("0.0"), new BigDecimal("0.0"),
                 new BigDecimal("0.0")};
 
-
-        while (true) {
+        boolean GameOver = true;
+        while (GameOver) {
             try {
-                int size = 0;
                 user.stocks();
                 System.out.println("NOTE: Write the item you want according to its number the exact way you see it.");
                 System.out.println("Input '0' to finish ordering.");
@@ -49,7 +47,7 @@ public class Main {
                             double mulItemPriceAndAmount = (itemPrice * ItemAmount);
                             sumTotal = sumTotal.add(BigDecimal.valueOf(mulItemPriceAndAmount));
                             System.out.printf("%s Total price for %d is : %s",itemName,ItemAmount,itemTotal);
-                            items[size] = itemName;
+
                             System.out.printf("""
                                     %d, %s added successfully
                                     Press enter to continue...
@@ -67,7 +65,7 @@ public class Main {
                                     return;
                                 }
                             }*/
-                            itemArray[ArrayPosition] = itemArray[ArrayPosition].add(itemTotal);
+                            itemArray[ArrayPosition] = itemArray[ArrayPosition].add(BigDecimal.valueOf(mulItemPriceAndAmount));
                             input.nextLine();
                             System.out.print("\n".repeat(20));
                             break;
@@ -83,11 +81,12 @@ public class Main {
                 } else if (choice == 0) {
                     System.out.println("Order completed...");
                     while (true) {
-                        if (!payment(user, sumTotal, items, itemArray, sumTotal)) {
+                        if (!payment(user, sumTotal,itemArray, sumTotal)) {
                             System.out.println("Insufficient balance!!!");
                             continue;
                         }
-                        payment(user, sumTotal, items, itemArray, sumTotal);
+                        payment(user, sumTotal, itemArray, sumTotal);
+                        GameOver = false;
                         break;
 
                     }
@@ -108,7 +107,7 @@ public class Main {
     }
 
 
-    public static boolean payment(Items user, BigDecimal amount, String[] items, BigDecimal[] itemArray, BigDecimal sumTotal) {
+    public static boolean payment(Items user, BigDecimal amount, BigDecimal[] itemArray, BigDecimal sumTotal) {
         System.out.println("The total for everything is: $" + amount);
         System.out.println("Input the amount to pay: $");
         String SPay = input.nextLine();
@@ -120,36 +119,38 @@ public class Main {
             System.out.println("Payment sufficient");
 //            user.setMoney(user.getMoney() + pay);
             user.setMoney(user.getMoney().add(pay));
-            receipt(items, user, itemArray, sumTotal);
+            receipt(user, itemArray, sumTotal);
             return true;
         }
         BigDecimal change = pay.subtract(amount);
         System.out.printf("Here is your change: $%.3f",change);
-//        amount = (float) (pay - change);
-//        amount = amount.add(pay).add(change);
-//        user.setMoney(user.getMoney() + amount);
         user.setMoney(user.getMoney().add(pay));
-        receipt(items, user, itemArray, sumTotal);
+        receipt(user, itemArray, sumTotal);
         return true;
     }
 
-    public static void receipt(String[] items, Items user, BigDecimal[] itemArray, BigDecimal sumTotal) {
+    public static void receipt(Items user, BigDecimal[] itemArray, BigDecimal sumTotal) {
         System.out.println("Items bought are:");
         int i = 0;
-        for (String item : items) {
-            if (Objects.equals(item, "null")){
+        int j = 0;
+        for (BigDecimal item : itemArray) {
+            j++;
+            if (item.compareTo(BigDecimal.ZERO) == 0){
                 continue;
             }
             i++;
-            int itemNumber = user.getItemNumber(item);
-            BigDecimal div = new BigDecimal("0");
-            div = div.add(BigDecimal.valueOf(user.getPrice(itemNumber)));
-            div = itemArray[i -1].divide(div, 3 , RoundingMode.HALF_UP);
+            String itemName = user.getItem(i);
+//            int itemNumber = user.getItemNumber(String.valueOf(item));
+            BigDecimal numOfItem = new BigDecimal("0");
+            numOfItem = numOfItem.add(BigDecimal.valueOf(user.getPrice(j)));
+            numOfItem = itemArray[j -1].divide(numOfItem, 3 , RoundingMode.HALF_UP);
             System.out.printf("""
-                    %d). %f %s with total%.3f
-                    """, i, div, item, itemArray[i-1]);
+                    %d).Item name: %s
+                        Number of item bought: %.0f
+                        The price total all the item bought: $%.3f
+                    """, i,itemName,  numOfItem, itemArray[j-1]);
         }
-        System.out.print("The total of everything is $" + sumTotal);
+        System.out.print("\nThe total price for everything is: $" + sumTotal);
     }
 
 }
